@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useResumeData } from "../hooks/useResumeData";
 import { useAutoSave } from "../hooks/useAutoSave";
 import Header from "../components/Header";
+import HorizontalStepper from "../components/HorizontalStepper";
 import FormPanel from "../components/FormPanel";
 import PreviewPanel from "../components/PreviewPanel";
 import { ResumeData } from "../types/resume";
@@ -25,9 +26,10 @@ export default function ResumeBuilder() {
   } = useResumeData();
 
   const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
+  const [autoSaveStatus, setAutoSaveStatus] = useState("All changes saved");
   
   // Auto-save functionality
-  useAutoSave(resumeData, sessionId);
+  useAutoSave(resumeData, sessionId, setAutoSaveStatus);
 
   // Load saved data on mount
   useEffect(() => {
@@ -51,11 +53,13 @@ export default function ResumeBuilder() {
   return (
     <div className="min-h-screen bg-background">
       <Header 
-        currentStep={currentStep}
         resumeData={resumeData}
-        onExportPDF={() => {
-          // PDF export will be handled in Header component
-        }}
+        autoSaveStatus={autoSaveStatus}
+      />
+      
+      <HorizontalStepper
+        currentStep={currentStep}
+        onStepClick={setCurrentStep}
       />
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

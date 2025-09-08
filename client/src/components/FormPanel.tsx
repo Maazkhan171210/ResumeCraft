@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { ChevronLeft, ChevronRight, Plus, X, Sparkles, Trash2, Briefcase, GraduationCap, FolderOpen } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, X, Trash2, Briefcase, GraduationCap, FolderOpen } from "lucide-react";
 import { STEPS, ResumeStep, ResumeData, PersonalInfo, ExperienceItem, EducationItem, ProjectItem, Template } from "../types/resume";
 import { apiRequest } from "../lib/queryClient";
 import { cn } from "@/lib/utils";
@@ -77,56 +77,6 @@ export default function FormPanel({
     }
   };
 
-  const handleAIGenerate = async (type: string) => {
-    setIsLoading(true);
-    try {
-      let response;
-      
-      switch (type) {
-        case "summary":
-          response = await apiRequest("POST", "/api/generate/summary", {
-            personalInfo: resumeData.personalInfo,
-            experience: resumeData.experience,
-            targetJob: ""
-          });
-          const summaryData = await response.json();
-          if (summaryData.summaries?.[0]?.text) {
-            onUpdateSummary(summaryData.summaries[0].text);
-          }
-          break;
-          
-        case "skills":
-          response = await apiRequest("POST", "/api/generate/skills", {
-            personalInfo: resumeData.personalInfo,
-            experience: resumeData.experience,
-            targetJob: ""
-          });
-          const skillsData = await response.json();
-          if (skillsData.skills) {
-            onUpdateSkills([...resumeData.skills || [], ...skillsData.skills]);
-          }
-          break;
-          
-        case "bullets":
-          // This will be handled per experience item
-          break;
-      }
-      
-      toast({
-        title: "AI Generated Content",
-        description: "Content has been generated successfully!",
-      });
-    } catch (error) {
-      console.error("AI generation error:", error);
-      toast({
-        title: "Generation Failed",
-        description: "Failed to generate content. Please try again.",
-        variant: "destructive"
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const handleAddExperience = () => {
     const newExp: ExperienceItem = {
@@ -308,28 +258,6 @@ export default function FormPanel({
               />
             </div>
 
-            <div className="bg-gradient-to-r from-primary/10 to-purple-600/10 rounded-lg p-4 border border-primary/20">
-              <div className="flex items-start space-x-3">
-                <div className="w-8 h-8 bg-gradient-to-r from-primary to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Sparkles className="text-white text-sm" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-medium mb-1">AI Assistant Ready</h4>
-                  <p className="text-sm text-muted-foreground mb-3">
-                    I can generate a professional summary based on your experience and target role.
-                  </p>
-                  <Button
-                    onClick={() => handleAIGenerate("summary")}
-                    disabled={isLoading}
-                    className="bg-gradient-to-r from-primary to-purple-600 text-white"
-                    data-testid="button-generate-summary"
-                  >
-                    <Sparkles className="mr-2 h-4 w-4" />
-                    {isLoading ? "Generating..." : "Generate Summary"}
-                  </Button>
-                </div>
-              </div>
-            </div>
           </div>
         );
 
@@ -369,28 +297,6 @@ export default function FormPanel({
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-primary/10 to-purple-600/10 rounded-lg p-4 border border-primary/20">
-              <div className="flex items-start space-x-3">
-                <div className="w-8 h-8 bg-gradient-to-r from-primary to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Sparkles className="text-white text-sm" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-medium mb-1">AI Skill Suggestions</h4>
-                  <p className="text-sm text-muted-foreground mb-3">
-                    Get relevant skill suggestions based on your role and experience.
-                  </p>
-                  <Button
-                    onClick={() => handleAIGenerate("skills")}
-                    disabled={isLoading}
-                    className="bg-gradient-to-r from-primary to-purple-600 text-white"
-                    data-testid="button-suggest-skills"
-                  >
-                    <Sparkles className="mr-2 h-4 w-4" />
-                    {isLoading ? "Generating..." : "Suggest Skills"}
-                  </Button>
-                </div>
-              </div>
-            </div>
           </div>
         );
 
@@ -504,43 +410,6 @@ export default function FormPanel({
                   </div>
 
                   <div className="flex justify-between items-center pt-2 border-t">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={async () => {
-                        if (exp.company && exp.title) {
-                          try {
-                            setIsLoading(true);
-                            const response = await apiRequest("POST", "/api/generate/bullets", {
-                              jobTitle: exp.title,
-                              company: exp.company,
-                              description: ""
-                            });
-                            const bulletData = await response.json();
-                            if (bulletData.bullets) {
-                              handleUpdateExperience(exp.id || index.toString(), { bullets: bulletData.bullets });
-                            }
-                            toast({
-                              title: "AI Generated Bullets",
-                              description: "Bullet points have been generated successfully!",
-                            });
-                          } catch (error) {
-                            toast({
-                              title: "Generation Failed",
-                              description: "Failed to generate bullet points. Please try again.",
-                              variant: "destructive"
-                            });
-                          } finally {
-                            setIsLoading(false);
-                          }
-                        }
-                      }}
-                      disabled={isLoading || !exp.company || !exp.title}
-                      data-testid={`button-generate-bullets-${index}`}
-                    >
-                      <Sparkles className="mr-2 h-4 w-4" />
-                      AI Generate Bullets
-                    </Button>
                     
                     <Button
                       variant="ghost"

@@ -1,17 +1,15 @@
 import { Save, Download, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import StepIndicator from "./StepIndicator";
-import { ResumeStep, ResumeData } from "../types/resume";
+import { ResumeData } from "../types/resume";
 import { apiRequest } from "../lib/queryClient";
 
 interface HeaderProps {
-  currentStep: ResumeStep;
   resumeData: ResumeData;
-  onExportPDF: () => void;
+  autoSaveStatus: string;
 }
 
-export default function Header({ currentStep, resumeData, onExportPDF }: HeaderProps) {
+export default function Header({ resumeData, autoSaveStatus }: HeaderProps) {
   const { toast } = useToast();
 
   const handleExportPDF = async () => {
@@ -68,12 +66,11 @@ export default function Header({ currentStep, resumeData, onExportPDF }: HeaderP
             <h1 className="text-xl font-bold text-foreground">ResumeCraft</h1>
           </div>
           
-          <StepIndicator currentStep={currentStep} />
 
           <div className="flex items-center space-x-3">
             <div className="text-muted-foreground hover:text-foreground transition-colors flex items-center">
               <Save className="text-lg mr-2" />
-              <span className="hidden sm:inline">Auto-saved</span>
+              <span className="hidden sm:inline text-sm">{autoSaveStatus}</span>
             </div>
             <Button 
               onClick={handleExportPDF}
