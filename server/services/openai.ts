@@ -3,7 +3,7 @@ import { type PersonalInfo, type ExperienceItem, type AIGenerationRequest } from
 
 // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
 const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR || "your-api-key"
+  apiKey: process.env.OPENAI_API_KEY || "your-api-key"
 });
 
 const SYSTEM_PROMPT = `You are ResumeCraft — an expert resume writer. Always produce concise, achievement-focused, ATS-friendly content.
@@ -81,7 +81,7 @@ Please generate comprehensive resume content in this exact JSON format:
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: userPrompt }
@@ -115,7 +115,7 @@ Return JSON: {"summaries": [{"type": "professional", "text": "..."}, {"type": "c
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: userPrompt }
@@ -144,7 +144,7 @@ Return JSON: {"bullets": ["bullet1", "bullet2", "bullet3"]}`;
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: userPrompt }
@@ -172,7 +172,7 @@ Return JSON: {"skills": ["skill1", "skill2", "skill3"]}`;
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: userPrompt }
