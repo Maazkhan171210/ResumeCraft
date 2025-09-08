@@ -66,7 +66,6 @@ export default function ClassicProfessional({ data }: ClassicProfessionalProps) 
         <div className="text-gray-500 italic text-center py-8 border-2 border-dashed border-gray-200 rounded">
           <div className="mb-2">📝</div>
           <p>Complete Step 2 to add your professional summary</p>
-          <p className="text-sm mt-1">AI will help craft a compelling summary tailored to your experience</p>
         </div>
       )}
 
@@ -101,7 +100,6 @@ export default function ClassicProfessional({ data }: ClassicProfessionalProps) 
           <div className="text-gray-500 italic text-center py-8 border-2 border-dashed border-gray-200 rounded">
             <Briefcase className="w-8 h-8 mx-auto mb-2 text-gray-400" />
             <p>Complete Step 3 to add your work experience</p>
-            <p className="text-sm mt-1">AI will generate impact-focused bullet points with metrics</p>
           </div>
         )}
       </div>
@@ -149,7 +147,6 @@ export default function ClassicProfessional({ data }: ClassicProfessionalProps) 
           <div className="text-gray-500 italic text-center py-6 border-2 border-dashed border-gray-200 rounded">
             <Code className="w-6 h-6 mx-auto mb-2 text-gray-400" />
             <p>Complete Step 5 to add your skills</p>
-            <p className="text-sm mt-1">AI will suggest relevant skills for your role</p>
           </div>
         )}
       </div>

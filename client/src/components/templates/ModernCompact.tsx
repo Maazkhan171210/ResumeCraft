@@ -120,7 +120,7 @@ export default function ModernCompact({ data }: ModernCompactProps) {
         ) : (
           <div className="text-gray-500 italic text-center py-6 border-2 border-dashed border-gray-200 rounded">
             <div className="mb-2">📝</div>
-            <p className="text-sm">Add summary in Step 2</p>
+            <p className="text-sm">Add your professional summary in Step 2</p>
           </div>
         )}
 
