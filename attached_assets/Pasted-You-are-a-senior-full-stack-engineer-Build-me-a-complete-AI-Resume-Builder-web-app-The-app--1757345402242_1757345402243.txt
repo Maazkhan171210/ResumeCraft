@@ -1,0 +1,87 @@
+You are a senior full-stack engineer. Build me a complete **AI Resume Builder web app**.  
+The app should run fully on Replit (frontend + backend in one project).  
+It must have professional UI, multiple templates, PDF export, and an AI-powered resume generator.
+
+### Core Requirements
+1. **Frontend**
+   - Use **React + TailwindCSS**.
+   - Clean, modern, responsive UI.
+   - Pages/Tabs:
+     - Home / Builder (multi-step form)
+     - Templates (preview & select)
+     - Preview (live resume view)
+     - Export (download PDF)
+   - Components:
+     - Navbar with steps (Step 1 of 7, etc.)
+     - Form fields: Name, Title, Contact (email, phone, location, LinkedIn, portfolio)
+     - Skills (tags with add/remove)
+     - Experience (repeatable cards with job title, company, dates, bullets)
+     - Education, Certifications, Projects
+     - AI Buttons: “Generate Summary”, “Generate Bullets”, “Suggest Skills”
+   - Live preview panel (shows resume with selected template).
+   - Template selector thumbnails.
+
+2. **Backend**
+   - Use **Node.js + Express**.
+   - Endpoints:
+     - `POST /api/generate` → send profile + target job to AI, return structured JSON resume.
+     - `POST /api/render-html` → takes resume JSON + template name → returns HTML.
+     - `POST /api/export-pdf` → takes HTML → returns PDF (use Puppeteer or html-pdf-node).
+     - `GET /api/templates` → list available templates.
+   - Store drafts in local JSON file or SQLite.
+
+3. **AI Resume Generation**
+   - Call an AI model with this system + user prompt:
+     ```
+     SYSTEM: You are ResumeCraft — an expert resume writer. Always produce concise, achievement-focused, ATS-friendly content.
+     USER: I will send candidate profile + target job. Return JSON:
+     {
+       "name":"...",
+       "title":"...",
+       "contact":{ "email":"...", "phone":"...", "location":"...", "linkedin":"...", "portfolio":"..." },
+       "summary_options":[{"type":"professional","text":"..."},{"type":"creative","text":"..."}],
+       "skills":["..."],
+       "experience":[{ "company":"...", "title":"...", "start":"...", "end":"...", "location":"...", "bullets":["...","...","..."] }],
+       "education":[{ "institution":"...", "degree":"...", "start":"...", "end":"...", "location":"..." }],
+       "certifications":["..."],
+       "projects":[{ "name":"...", "description":"...", "link":"...", "bullets":["..."] }],
+       "cover_openings":[{"type":"formal","text":"..."},{"type":"conversational","text":"..."}],
+       "recommended_template":"classic-professional"
+     }
+     ```
+   - Rules:
+     - Bullets must be results-focused, ≤ 140 chars, with metrics where possible.
+     - If data missing, output placeholders `<fill this>` and suggest improvements.
+     - Always output valid JSON.
+
+4. **Templates**
+   - Provide at least 3:
+     - `classic-professional` → serif font, formal layout.
+     - `modern-compact` → sans-serif, two-column, bold section headers.
+     - `creative-portfolio` → clean design, accent color, project highlights.
+   - Each template styled with Tailwind.
+   - Layout width: max 800px (good for PDF).
+   - Fonts: Inter, Lora, or Roboto.
+
+5. **PDF Export**
+   - Backend converts selected template’s HTML to PDF.
+   - PDF download button in frontend.
+   - Use A4 page size, margins ~20mm.
+
+6. **User Experience**
+   - Multi-step builder with progress bar.
+   - Local autosave (localStorage).
+   - Error validation (required fields highlighted).
+   - One-click AI suggestions.
+   - Mobile responsive.
+
+7. **Deployment**
+   - Must run fully in Replit (single repo).
+   - Include `package.json` with required deps (react, tailwind, express, puppeteer/html-pdf-node).
+   - Add instructions in README for running: `npm install` then `npm run dev`.
+
+---
+
+⚡ Output should be full working code with frontend + backend.  
+⚡ Styling must look clean and professional out-of-the-box.  
+⚡ App should be functional: user fills form → AI suggests content → select template → preview → export PDF.
