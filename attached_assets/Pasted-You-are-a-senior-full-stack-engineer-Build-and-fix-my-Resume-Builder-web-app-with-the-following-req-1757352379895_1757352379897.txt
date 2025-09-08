@@ -1,0 +1,62 @@
+You are a senior full-stack engineer. Build and fix my Resume Builder web app with the following requirements:
+
+### 1. Remove AI System
+- Remove all AI resume generation functionality (no LLM calls).
+- User must manually fill the multi-step builder.
+- Steps should remain the same:
+  1. Personal
+  2. Summary
+  3. Experience
+  4. Education
+  5. Skills
+  6. Projects
+  7. Review
+
+### 2. Template Switching + PDF Export
+- The app already has multiple templates:
+  - classic-professional
+  - modern-compact
+  - creative-portfolio
+- BUG: When switching templates, PDF export still uses the old template.
+- FIX: Ensure PDF export always uses the **currently selected template**.
+- BUG: Icons (email, phone, website, etc.) don’t appear in the PDF.
+- FIX: Make sure icons from the live preview are also rendered in the exported PDF.  
+  (Use inline SVGs or embed font-awesome/svg in the HTML so they don’t disappear.)
+
+### 3. Navbar + Stepper Layout
+- Current issue: all steps are listed in the top navbar → looks overcrowded.
+- FIX:
+  - Keep the top navbar simple: only logo + Export PDF button.
+  - Show the 7 steps as a **horizontal stepper directly below the navbar**.
+  - Style the stepper like a progress tracker:
+    - Highlight the current step
+    - Show arrows or separators between steps
+  - On mobile: stepper should scroll horizontally.
+
+### 4. Auto-save (Fix + Improve)
+- Current issue: “Auto-saved” text in navbar does nothing and auto-save doesn’t work.
+- FIX:
+  - Implement working auto-save of all form data (localStorage or backend).
+  - Automatically save whenever the user makes a change.
+  - On page reload, restore saved data.
+  - Show a real-time status indicator:
+    - “Saving…” while storing
+    - “All changes saved” when done
+  - Place this indicator in a clear spot (e.g., near the stepper or bottom-right corner).
+
+### 5. General Build Requirements
+- Frontend: React + TailwindCSS
+- Backend: Node.js + Express
+- PDF Export: Puppeteer or html-pdf-node
+- Templates:
+  - classic-professional → clean serif, icons included
+  - modern-compact → two-column, bold headers
+  - creative-portfolio → color accent, project focus
+- Container width ~800px, export to A4 with proper margins
+- Live preview and exported PDF must always match
+- Include a README with setup instructions (`npm install` + `npm run dev`)
+
+---
+
+⚡ Deliver a full working project ready to run on Replit.  
+⚡ Key focus: remove AI, fix template/PDF export, show icons in PDF, clean navbar with stepper, and fully working auto-save.

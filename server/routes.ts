@@ -3,16 +3,9 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { 
   personalInfoSchema, 
-  resumeDataSchema, 
-  aiGenerationRequestSchema,
+  resumeDataSchema,
   type ResumeData 
 } from "@shared/schema";
-import { 
-  generateResumeContent, 
-  generateSummary, 
-  generateBulletPoints, 
-  suggestSkills 
-} from "./services/openai";
 import { generatePDF, wrapHtmlForPDF } from "./services/pdf";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -57,74 +50,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Generate complete resume using AI
-  app.post("/api/generate", async (req, res) => {
-    try {
-      const validatedData = aiGenerationRequestSchema.parse(req.body);
-      const generatedContent = await generateResumeContent(validatedData);
-      res.json(generatedContent);
-    } catch (error) {
-      console.error("AI generation error:", error);
-      res.status(500).json({ 
-        error: "Failed to generate resume content",
-        details: error instanceof Error ? error.message : "Unknown error"
-      });
-    }
-  });
-
-  // Generate summary options
-  app.post("/api/generate/summary", async (req, res) => {
-    try {
-      const { personalInfo, experience, targetJob } = req.body;
-      const validatedPersonalInfo = personalInfoSchema.parse(personalInfo);
-      
-      const summaryOptions = await generateSummary(validatedPersonalInfo, experience, targetJob);
-      res.json(summaryOptions);
-    } catch (error) {
-      console.error("Summary generation error:", error);
-      res.status(500).json({ 
-        error: "Failed to generate summary",
-        details: error instanceof Error ? error.message : "Unknown error"
-      });
-    }
-  });
-
-  // Generate bullet points for experience
-  app.post("/api/generate/bullets", async (req, res) => {
-    try {
-      const { jobTitle, company, description } = req.body;
-      
-      if (!jobTitle || !company) {
-        return res.status(400).json({ error: "Job title and company are required" });
-      }
-
-      const bullets = await generateBulletPoints(jobTitle, company, description);
-      res.json(bullets);
-    } catch (error) {
-      console.error("Bullet generation error:", error);
-      res.status(500).json({ 
-        error: "Failed to generate bullet points",
-        details: error instanceof Error ? error.message : "Unknown error"
-      });
-    }
-  });
-
-  // Suggest skills
-  app.post("/api/generate/skills", async (req, res) => {
-    try {
-      const { personalInfo, experience, targetJob } = req.body;
-      const validatedPersonalInfo = personalInfoSchema.parse(personalInfo);
-      
-      const skillSuggestions = await suggestSkills(validatedPersonalInfo, experience, targetJob);
-      res.json(skillSuggestions);
-    } catch (error) {
-      console.error("Skills suggestion error:", error);
-      res.status(500).json({ 
-        error: "Failed to suggest skills",
-        details: error instanceof Error ? error.message : "Unknown error"
-      });
-    }
-  });
 
   // Render HTML for template
   app.post("/api/render-html", async (req, res) => {
