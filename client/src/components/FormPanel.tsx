@@ -979,7 +979,11 @@ export default function FormPanel({
           <CardDescription>
             {currentStep === "personal" && "Let's start with your basic contact information and professional title."}
             {currentStep === "summary" && "Create a compelling professional summary to highlight your key strengths."}
+            {currentStep === "experience" && "Add your work experience with achievements and AI-generated bullet points."}
+            {currentStep === "education" && "Include your educational background and certifications."}
             {currentStep === "skills" && "Add the technical and soft skills that make you stand out."}
+            {currentStep === "projects" && "Showcase your key projects and portfolio work."}
+            {currentStep === "review" && "Review all sections before exporting your professional resume."}
           </CardDescription>
         </CardHeader>
       </Card>
