@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { ChevronLeft, ChevronRight, Plus, X, Sparkles, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, X, Sparkles, Trash2, Briefcase, GraduationCap, FolderOpen } from "lucide-react";
 import { STEPS, ResumeStep, ResumeData, PersonalInfo, ExperienceItem, EducationItem, ProjectItem, Template } from "../types/resume";
 import { apiRequest } from "../lib/queryClient";
 import { cn } from "@/lib/utils";
