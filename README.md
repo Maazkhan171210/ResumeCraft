@@ -151,4 +151,4 @@ The application runs both frontend and backend on the same port (5000) for simpl
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the LICENSE file for details."# ResumeCraft" 
